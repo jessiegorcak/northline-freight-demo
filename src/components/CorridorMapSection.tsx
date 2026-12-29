@@ -20,6 +20,17 @@ const LANES: CorridorLane[] = [
   { id: "SEA-LAX", from: "SEA", to: "LAX", label: "Seattle ↔ Los Angeles", curveOffset: { dx: -4, dy: 2 } },
 ];
 
+const LABEL_POS: Record<HubCode, string> = {
+  YVR: "right-full mr-2 top-1/2 -translate-y-1/2",
+  SEA: "left-full ml-2 top-1/2 -translate-y-1/2",
+  YYC: "left-full ml-2 top-1/2 -translate-y-1/2",
+  PDX: "right-full mr-2 top-1/2 -translate-y-1/2 hidden sm:block",
+  SFO: "right-full mr-2 top-1/2 -translate-y-1/2 hidden sm:block",
+  LAX: "left-full ml-2 top-1/2 -translate-y-1/2",
+};
+
+const FIXED_SSR_TS = 1767000000000;
+
 function quadPoint(
   x0: number,
   y0: number,
@@ -37,13 +48,12 @@ function quadPoint(
 }
 
 export function CorridorMapSection() {
-  const [shipments, setShipments] = useState<LiveShipment[]>(() => getLiveShipments());
+  const [shipments, setShipments] = useState<LiveShipment[]>(() => getLiveShipments(FIXED_SSR_TS));
   const [selectedId, setSelectedId] = useState<string>("SHP-101");
   const [laneFilter, setLaneFilter] = useState<string>("ALL");
   const [search, setSearch] = useState("");
   const [tick, setTick] = useState(0);
 
-  // Poll live backend telemetry every 15s + smooth visual interpolation every 1.2s
   useEffect(() => {
     let active = true;
     const fetchLive = async () => {
@@ -55,7 +65,7 @@ export function CorridorMapSection() {
           setShipments(data.shipments);
         }
       } catch {
-        // Keep client-side telemetry fallback
+        // Keep fallback telemetry
       }
     };
     fetchLive();
@@ -104,9 +114,8 @@ export function CorridorMapSection() {
   };
 
   return (
-    <section id="corridors" className="relative border-t border-white/10 bg-[#06080c] py-24 sm:py-32">
+    <section id="corridors" className="scroll-mt-20 relative border-t border-white/10 bg-[#06080c] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Section header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono-tech text-xs tracking-[0.22em] text-[#e87a24] uppercase mb-3">
@@ -145,20 +154,31 @@ export function CorridorMapSection() {
           </div>
         </div>
 
-        {/* Map + live shipment telemetry sidebar */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          {/* Interactive rendered corridor map */}
-          <div className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e16]">
-            <div className="relative aspect-[16/10] w-full">
+        <div className="mt-10 grid gap-6 lg:grid-cols-12 items-stretch">
+          {/* Interactive rendered corridor map card */}
+          <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0a0e16]">
+            {/* Crisp HUD bar above map so it never overlaps Vancouver/Calgary pins */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#080c13] px-4 py-3">
+              <div className="flex items-center gap-2">
+                <Radio className="h-3.5 w-3.5 text-[#22c55e] animate-pulse" />
+                <span className="font-mono-tech text-[10px] tracking-[0.14em] text-white uppercase">
+                  {filteredShipments.length} Active Units · Live Satellite ELD Feed
+                </span>
+              </div>
+              <div className="font-mono-tech text-[10px] text-[#98a4b5]">
+                <span className="text-[#e87a24] font-semibold">FAST</span> · Blaine 12m · Sweetgrass 9m
+              </div>
+            </div>
+
+            <div className="relative flex-1 min-h-[300px] sm:min-h-[420px] w-full">
               <img
                 src="/media/corridor-map.webp"
                 alt="Dark topographic relief map of Western North America showing British Columbia, Alberta, Washington, Oregon, and California"
                 loading="lazy"
                 className="h-full w-full object-cover opacity-90"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#06080c]/75 via-transparent to-[#06080c]/55" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#06080c]/70 via-transparent to-[#06080c]/50" />
 
-              {/* Vector animated lanes and moving shipment markers */}
               <svg
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
@@ -188,7 +208,7 @@ export function CorridorMapSection() {
                       <path
                         d={pathD}
                         fill="none"
-                        stroke="rgba(255,255,255,0.14)"
+                        stroke="rgba(255,255,255,0.16)"
                         strokeWidth={isHighlighted ? "0.45" : "0.25"}
                       />
                       {isHighlighted && (
@@ -196,7 +216,7 @@ export function CorridorMapSection() {
                           d={pathD}
                           fill="none"
                           stroke="url(#laneAmber)"
-                          strokeWidth="0.6"
+                          strokeWidth="0.65"
                           strokeDasharray="2.2 2.2"
                           className="animate-lane-flow"
                         />
@@ -206,7 +226,6 @@ export function CorridorMapSection() {
                 })}
               </svg>
 
-              {/* Hub nodes */}
               {(Object.keys(HUBS) as HubCode[]).map((code) => {
                 const hub = HUBS[code];
                 const isPrimary = ["YVR", "SEA", "YYC", "LAX"].includes(code);
@@ -221,14 +240,14 @@ export function CorridorMapSection() {
                         code === "YVR"
                           ? "h-3.5 w-3.5 border-[#e87a24] bg-[#e87a24]/30"
                           : isPrimary
-                          ? "h-2.5 w-2.5 border-white/80 bg-[#06080c]"
+                          ? "h-2.5 w-2.5 border-white/85 bg-[#06080c]"
                           : "h-2 w-2 border-white/50 bg-[#06080c]"
                       }`}
                     />
                     <div
-                      className={`mt-1 whitespace-nowrap rounded bg-[#06080c]/85 px-1.5 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] uppercase border border-white/10 ${
-                        code === "YVR" ? "text-[#e87a24] font-semibold" : "text-[#d8e1ec]"
-                      }`}
+                      className={`absolute whitespace-nowrap rounded bg-[#06080c]/90 px-1.5 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] uppercase border border-white/12 ${
+                        LABEL_POS[code]
+                      } ${code === "YVR" ? "text-[#e87a24] font-semibold" : "text-[#d8e1ec]"}`}
                     >
                       {hub.city} {code === "YVR" ? "· HQ" : ""}
                     </div>
@@ -236,7 +255,6 @@ export function CorridorMapSection() {
                 );
               })}
 
-              {/* Moving live shipment pins */}
               {filteredShipments.map((s, idx) => {
                 const h1 = HUBS[s.origin];
                 const h2 = HUBS[s.destination];
@@ -269,28 +287,28 @@ export function CorridorMapSection() {
                   </button>
                 );
               })}
+            </div>
 
-              {/* Top-left map HUD */}
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#06080c]/80 px-3 py-1.5 backdrop-blur-md">
-                <Radio className="h-3.5 w-3.5 text-[#22c55e] animate-pulse" />
-                <span className="font-mono-tech text-[10px] tracking-[0.14em] text-white uppercase">
-                  {filteredShipments.length} Active Units · Live Satellite Feed
-                </span>
-              </div>
-
-              {/* Bottom-left border indicator */}
-              <div className="absolute bottom-4 left-4 hidden sm:flex items-center gap-3 rounded-xl border border-white/10 bg-[#06080c]/80 px-3.5 py-2 backdrop-blur-md font-mono-tech text-[10px] text-[#b4bfce]">
-                <span className="text-[#e87a24] font-semibold">FAST LANES</span>
-                <span>Pacific Hwy / Blaine: 12 min</span>
-                <span className="text-white/25">|</span>
-                <span>Coutts / Sweetgrass: 9 min</span>
-              </div>
+            {/* Bottom corridor metrics strip — balances left & right column heights cleanly */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/8 border-t border-white/10 bg-[#080c13]">
+              {[
+                { lane: "YVR ↔ LAX", stat: "1,278 mi · 31h" },
+                { lane: "YVR ↔ YYC", stat: "605 mi · 14h" },
+                { lane: "YVR ↔ SEA", stat: "145 mi · 3.5h" },
+                { lane: "ON-TIME SLA", stat: "99.4% YTD" },
+              ].map((m) => (
+                <div key={m.lane} className="px-4 py-3">
+                  <div className="font-mono-tech text-[10px] tracking-[0.12em] text-[#7f8ca0] uppercase">
+                    {m.lane}
+                  </div>
+                  <div className="font-display text-sm font-bold text-white mt-0.5">{m.stat}</div>
+                </div>
+              ))}
             </div>
           </div>
 
           {/* Right telemetry & BOL lookup panel */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            {/* Search BOL */}
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7f8ca0]" />
               <input
@@ -303,7 +321,6 @@ export function CorridorMapSection() {
               />
             </div>
 
-            {/* Active shipment detail card */}
             {activeShipment && (
               <div className="glass-panel rounded-2xl p-5">
                 <div className="flex items-start justify-between gap-3">
@@ -374,7 +391,6 @@ export function CorridorMapSection() {
               </div>
             )}
 
-            {/* Shipment selector list */}
             <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
               {filteredShipments.map((s) => {
                 const isSelected = activeShipment?.id === s.id;
