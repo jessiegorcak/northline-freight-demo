@@ -24,8 +24,8 @@ const LABEL_POS: Record<HubCode, string> = {
   YVR: "right-full mr-2 top-1/2 -translate-y-1/2",
   SEA: "left-full ml-2 top-1/2 -translate-y-1/2",
   YYC: "left-full ml-2 top-1/2 -translate-y-1/2",
-  PDX: "right-full mr-2 top-1/2 -translate-y-1/2 hidden sm:block",
-  SFO: "right-full mr-2 top-1/2 -translate-y-1/2 hidden sm:block",
+  PDX: "right-full mr-2 top-1/2 -translate-y-1/2",
+  SFO: "right-full mr-2 top-1/2 -translate-y-1/2",
   LAX: "left-full ml-2 top-1/2 -translate-y-1/2",
 };
 

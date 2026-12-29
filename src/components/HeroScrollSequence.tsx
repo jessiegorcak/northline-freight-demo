@@ -38,7 +38,7 @@ const TOD_META: Record<
     isDaylight: true,
   },
   dusk: {
-    label: "Golden Dusk",
+    label: "Dusk",
     clock: "17:42 PST",
     shift: "GOLDEN DUSK",
     still: "/media/hero-dusk.webp",
@@ -346,7 +346,7 @@ export function HeroScrollSequence() {
             </div>
 
             <div
-              className={`hidden sm:flex items-center gap-3 rounded-full border px-4 py-1.5 backdrop-blur-md font-mono-tech text-[11px] transition-colors ${
+              className={`flex items-center gap-2 sm:gap-3 rounded-full border px-3 sm:px-4 py-1.5 backdrop-blur-md font-mono-tech text-[10px] sm:text-[11px] transition-colors ${
                 isDay
                   ? "border-slate-900/15 bg-white/80 text-slate-700 shadow-sm"
                   : "border-white/10 bg-[#06080c]/65 text-[#b4bfce]"
@@ -445,7 +445,7 @@ export function HeroScrollSequence() {
             <div
               role="radiogroup"
               aria-label="Corridor time of day"
-              className={`inline-flex items-center gap-1 rounded-full border p-1 backdrop-blur-md transition-colors ${
+              className={`grid grid-cols-4 sm:inline-flex w-full sm:w-auto items-center gap-1 rounded-2xl sm:rounded-full border p-1 backdrop-blur-md transition-colors ${
                 isDay
                   ? "border-slate-900/15 bg-white/85 shadow-md"
                   : "border-white/15 bg-[#06080c]/75"
@@ -468,7 +468,7 @@ export function HeroScrollSequence() {
                     onMouseEnter={() => preloadVariant(id)}
                     onFocus={() => preloadVariant(id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.1em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87a24] ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-1 sm:gap-1.5 rounded-xl sm:rounded-full px-1.5 sm:px-3.5 py-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.1em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87a24] ${
                       active
                         ? "bg-[#e87a24] text-[#06080c] font-bold shadow-sm"
                         : isDay
