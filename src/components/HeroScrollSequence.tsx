@@ -5,8 +5,8 @@ import { ArrowRight, Radio, ShieldCheck, ChevronDown, Sunrise, Sun, Sunset, Moon
 
 type TimeOfDay = "morning" | "midday" | "dusk" | "night";
 
-const TOD_ORDER: TimeOfDay[] = ["morning", "midday", "dusk", "night"];
-const STORAGE_KEY = "northline-freight:time-of-day";
+const TOD_ORDER: TimeOfDay[] = ["dusk", "morning", "midday", "night"];
+const STORAGE_KEY = "northline-freight:time-of-day:v2";
 const DESKTOP_FRAMES = 60;
 const MOBILE_FRAMES = 48;
 
@@ -72,7 +72,9 @@ export function HeroScrollSequence() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef(0);
-  const preloadedRef = useRef<Set<TimeOfDay>>(new Set(["morning"]));
+  const lastActualFrameRef = useRef(-1);
+  const loadedFramesRef = useRef(0);
+  const preloadedRef = useRef<Set<TimeOfDay>>(new Set(["dusk"]));
   const radioRefs = useRef<Record<TimeOfDay, HTMLButtonElement | null>>({
     morning: null,
     midday: null,
@@ -80,7 +82,7 @@ export function HeroScrollSequence() {
     night: null,
   });
 
-  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("morning");
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("dusk");
   const [progress, setProgress] = useState(0);
   const [canvasReady, setCanvasReady] = useState(false);
 
@@ -123,7 +125,7 @@ export function HeroScrollSequence() {
     const isMobile = window.innerWidth < 768;
     const tier = isMobile ? "mobile" : "desktop";
     const total = isMobile ? MOBILE_FRAMES : DESKTOP_FRAMES;
-    if (imagesRef.current.length === 0) {
+    if (imagesRef.current.length !== total) {
       imagesRef.current = new Array(total).fill(null);
     }
 
@@ -135,17 +137,20 @@ export function HeroScrollSequence() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
+      let actualIdx = frameIndex;
       let img = imagesRef.current[frameIndex];
       if (!img || !img.complete || img.naturalWidth === 0) {
         for (let offset = 1; offset < total; offset++) {
           const prev = imagesRef.current[frameIndex - offset];
           if (prev && prev.complete && prev.naturalWidth > 0) {
             img = prev;
+            actualIdx = frameIndex - offset;
             break;
           }
           const next = imagesRef.current[frameIndex + offset];
           if (next && next.complete && next.naturalWidth > 0) {
             img = next;
+            actualIdx = frameIndex + offset;
             break;
           }
         }
@@ -178,33 +183,54 @@ export function HeroScrollSequence() {
       }
 
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      lastActualFrameRef.current = actualIdx;
+      canvas.dataset.frame = String(actualIdx);
+      canvas.dataset.targetFrame = String(frameIndex);
+      canvas.dataset.loadedFrames = String(loadedFramesRef.current);
     };
 
-    const loadIndex = (idx: number) => {
-      if (cancelled || idx < 0 || idx >= total || imagesRef.current[idx]) return;
+    // Progressive concurrent preload of ALL frames immediately on mount (every lighting mode gets full scroll sequence)
+    const order: number[] = [];
+    for (let i = 0; i < total; i += 4) order.push(i);
+    for (let i = 0; i < total; i++) {
+      if (i % 4 !== 0) order.push(i);
+    }
+
+    let cursor = 0;
+    const concurrency = isMobile ? 4 : 6;
+    const loadNext = () => {
+      if (cancelled || cursor >= order.length) return;
+      const idx = order[cursor++];
+      if (imagesRef.current[idx]) {
+        loadNext();
+        return;
+      }
       const img = new Image();
       img.decoding = "async";
-      img.src = frameSrc(tier, idx + 1);
       img.onload = () => {
         if (cancelled) return;
+        loadedFramesRef.current += 1;
         if (idx === 0) {
           setCanvasReady(true);
           drawFrame(currentFrameRef.current);
-        } else if (idx === currentFrameRef.current) {
-          drawFrame(idx);
+        } else if (
+          idx === currentFrameRef.current ||
+          (idx <= currentFrameRef.current && idx > lastActualFrameRef.current)
+        ) {
+          drawFrame(currentFrameRef.current);
+        } else if (canvasRef.current) {
+          canvasRef.current.dataset.loadedFrames = String(loadedFramesRef.current);
         }
+        loadNext();
       };
+      img.onerror = () => {
+        if (!cancelled) loadNext();
+      };
+      img.src = frameSrc(tier, idx + 1);
       imagesRef.current[idx] = img;
     };
 
-    let idleTimer = 0;
-    if (timeOfDay === "dusk") {
-      const priorityIndices = [0, Math.floor(total * 0.25), Math.floor(total * 0.5), Math.floor(total * 0.75), total - 1];
-      priorityIndices.forEach(loadIndex);
-      idleTimer = window.setTimeout(() => {
-        for (let i = 0; i < total; i++) loadIndex(i);
-      }, 220);
-    }
+    for (let c = 0; c < concurrency; c++) loadNext();
 
     let rafId = 0;
     const onScroll = () => {
@@ -217,18 +243,17 @@ export function HeroScrollSequence() {
         const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
         const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
         setProgress(raw);
-        if (timeOfDay === "dusk") {
-          const target = Math.min(total - 1, Math.floor(raw * (total - 1)));
-          if (target !== currentFrameRef.current) {
-            currentFrameRef.current = target;
-            drawFrame(target);
-          }
+        const target = Math.min(total - 1, Math.floor(raw * (total - 1)));
+        if (target !== currentFrameRef.current || lastActualFrameRef.current !== target) {
+          currentFrameRef.current = target;
+          drawFrame(target);
         }
       });
     };
 
     const onResize = () => {
-      if (timeOfDay === "dusk") drawFrame(currentFrameRef.current);
+      lastActualFrameRef.current = -1;
+      drawFrame(currentFrameRef.current);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -237,12 +262,11 @@ export function HeroScrollSequence() {
 
     return () => {
       cancelled = true;
-      if (idleTimer) window.clearTimeout(idleTimer);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, [timeOfDay]);
+  }, []);
 
   const handleSelect = (next: TimeOfDay) => {
     setTimeOfDay(next);
@@ -286,7 +310,7 @@ export function HeroScrollSequence() {
         {TOD_ORDER.map((id) => {
           const item = TOD_META[id];
           const active = timeOfDay === id;
-          const isInitial = id === "morning";
+          const isInitial = id === "dusk";
           return (
             <img
               key={id}
@@ -303,13 +327,26 @@ export function HeroScrollSequence() {
           );
         })}
 
-        {/* Scroll-scrubbed Dusk->Night frame sequence */}
+        {/* Scroll-scrubbed 60-frame highway sequence — active in ALL 4 lighting modes */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            timeOfDay === "dusk" && canvasReady ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
+          style={{
+            opacity: !canvasReady
+              ? 0
+              : timeOfDay === "dusk"
+                ? 1
+                : Math.min(1, Math.max(0, (progress - 0.005) / 0.045)),
+            filter:
+              timeOfDay === "morning"
+                ? "brightness(1.16) saturate(0.92) contrast(1.04)"
+                : timeOfDay === "midday"
+                  ? "brightness(1.22) saturate(0.96) contrast(1.06)"
+                  : timeOfDay === "night"
+                    ? "brightness(0.62) contrast(1.18) saturate(0.9)"
+                    : "none",
+          }}
+          className="absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 pointer-events-none"
         />
 
         {/* Adaptive scrims: keep bright sky and snow-capped peaks clear in daylight */}
