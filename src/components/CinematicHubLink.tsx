@@ -104,8 +104,12 @@ export function CinematicHubLink({
         event.currentTarget.href = destination;
       }}
     >
-      {arrow ? <span aria-hidden="true">←</span> : null}
-      <span>Cinematic Hub</span>
+      {props.children !== undefined ? props.children : (
+        <>
+          {arrow ? <span aria-hidden="true">←</span> : null}
+          <span>Cinematic Hub</span>
+        </>
+      )}
     </a>
   );
 }
