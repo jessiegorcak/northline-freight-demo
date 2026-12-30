@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ClutchConciergeDock } from "@/components/ClutchConciergeDock";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -56,6 +57,25 @@ export default function RootLayout({
         <CinematicPolishLayer />
         <SmoothScroll />
         {children}
+        <ClutchConciergeDock
+          brandSlug="northline"
+          brandName="Northline Freight"
+          tagline="24/7 Cross-Border Dispatch AI"
+          accent="#e87a24"
+          theme="dark"
+          apiUrl="https://signature-3d-web-production.up.railway.app/api/concierge"
+          services={[
+            { name: "Dedicated Cross-Border FTL Lane", price: "Instant Quote" },
+            { name: "Temperature-Controlled Reefer", price: "C-TPAT Certified" },
+            { name: "Expedited Team-Driver Express", price: "24/7 GPS" },
+          ]}
+          quickPrompts={[
+            "What cross-border lanes and certifications do you hold?",
+            "Can you handle temperature-controlled freight?",
+            "Help me request a fast lane quote",
+          ]}
+          ctaLabel="Request Freight Quote"
+        />
       </body>
     </html>
   );
