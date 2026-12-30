@@ -10,6 +10,7 @@ import { QuoteCalculatorSection } from "@/components/QuoteCalculatorSection";
 import { ComplianceSection } from "@/components/ComplianceSection";
 import { DriverRecruitingSection } from "@/components/DriverRecruitingSection";
 import { Footer } from "@/components/Footer";
+import { HubReturnPill } from "@/components/HubReturnPill";
 
 export function HomeClient() {
   const [selectedEquipment, setSelectedEquipment] = useState<EquipmentType>("reefer");
@@ -17,6 +18,7 @@ export function HomeClient() {
   return (
     <div className="min-h-screen bg-[#06080c] text-[#f4f6f8]">
       <Navbar />
+        <HubReturnPill />
       <main>
         <HeroScrollSequence />
         <CorridorMapSection />
