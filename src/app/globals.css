@@ -173,3 +173,105 @@ button:active:not(:disabled) {
     display: none !important;
   }
 }
+
+/* === Northline Bright Blue Theme (trucking brighten, 2026-12-29) ===
+   Light, confident blue system. Scoped away from the hero (#top), which keeps its own
+   adaptive daylight/dusk/night styling, and from the Concierge dock. */
+:root {
+  --nl-bg: #f3f8fd;
+  --nl-bg-alt: #e9f2fb;
+  --nl-surface: #ffffff;
+  --nl-surface-2: #f7fbff;
+  --nl-navy: #0b2545;
+  --nl-navy-2: #123a66;
+  --nl-body: #334e6e;
+  --nl-muted: #46607f;
+  --nl-blue: #0b5cad;
+  --nl-blue-hover: #084a8f;
+  --nl-sky: #2f8fd8;
+  --nl-line: rgba(11, 37, 69, 0.12);
+  --nl-line-strong: rgba(11, 37, 69, 0.22);
+}
+html, body { background-color: var(--nl-bg); color: var(--nl-navy); }
+::selection { background-color: rgba(11, 92, 173, 0.22); color: var(--nl-navy); }
+
+/* helper: everything except hero subtree and concierge */
+.bg-\[\#06080c\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-bg) !important; }
+.bg-\[\#05070a\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: #e6f0fa !important; }
+.bg-\[\#070a10\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-surface-2) !important; }
+.bg-\[\#080b11\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-bg-alt) !important; }
+.bg-\[\#080c13\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-surface-2) !important; }
+.bg-\[\#090c12\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-surface-2) !important; }
+.bg-\[\#0a0e16\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-surface) !important; }
+.bg-\[\#0c1017\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-surface) !important; }
+.bg-\[\#06080c\]\/70:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: #eef5fc !important; }
+.bg-\[\#06080c\]\/90:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(255,255,255,0.94) !important; }
+.bg-\[\#06080c\]\/85:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(243,248,253,0.88) !important; }
+.bg-\[\#06080c\]\/95:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(243,248,253,0.97) !important; }
+.bg-\[\#06080c\]\/65:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(243,248,253,0.8) !important; }
+.bg-\[\#06080c\]\/45:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(243,248,253,0.7) !important; }
+.bg-\[\#06080c\]\/75:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(243,248,253,0.85) !important; }
+.bg-white\/\[0\.02\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: #f4f9fe !important; }
+.bg-white\/\[0\.03\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: #eef5fc !important; }
+.bg-white\/\[0\.04\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: #eaf3fb !important; }
+.text-white:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy) !important; }
+.text-\[\#f4f6f8\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy) !important; }
+.text-\[\#e2e8f0\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy-2) !important; }
+.text-\[\#d8e1ec\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy-2) !important; }
+.text-\[\#d6dee8\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy-2) !important; }
+.text-\[\#d6e4dc\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: #14532d !important; }
+.text-\[\#cbd5e1\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy-2) !important; }
+.text-\[\#c8d2df\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-navy-2) !important; }
+.text-\[\#c3cedd\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-body) !important; }
+.text-\[\#b4bfce\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-body) !important; }
+.text-\[\#98a4b5\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-body) !important; }
+.text-\[\#8d99ab\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-muted) !important; }
+.text-\[\#7f8ca0\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-muted) !important; }
+.text-\[\#e87a24\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-blue) !important; }
+.text-\[\#f58d3b\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: var(--nl-blue) !important; }
+.text-\[\#38bdf8\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: #0a6bbf !important; }
+.text-\[\#22c55e\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: #15803d !important; }
+.text-\[\#4ade80\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { color: #15803d !important; }
+.hover\:text-white:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *):hover { color: var(--nl-blue) !important; }
+.border-white\/8:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line) !important; }
+.border-white\/10:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line) !important; }
+.border-white\/12:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line) !important; }
+.border-white\/15:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line-strong) !important; }
+.border-white\/20:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line-strong) !important; }
+.border-white\/25:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line-strong) !important; }
+.border-white\/30:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: rgba(11,37,69,0.3) !important; }
+.border-white\/50:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: rgba(11,37,69,0.45) !important; }
+.border-white\/85:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-navy) !important; }
+.border-white:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-navy) !important; }
+.border-\[\#e87a24\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-blue) !important; }
+.divide-white\/8:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { border-color: var(--nl-line) !important; }
+.hover\:border-white\/25:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *):hover { border-color: var(--nl-blue) !important; }
+.placeholder-\[\#7f8ca0\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *)::placeholder { color: #5b7290 !important; }
+.bg-\[\#e87a24\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-blue) !important; }
+.hover\:bg-\[\#f58d3b\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *):hover { background-color: var(--nl-blue-hover) !important; }
+.hover\:bg-\[\#e87a24\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *):hover { background-color: var(--nl-blue-hover) !important; }
+.bg-\[\#f58d3b\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: var(--nl-blue-hover) !important; }
+.bg-\[\#e87a24\]\/10:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(11,92,173,0.08) !important; }
+.bg-\[\#e87a24\]\/12:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(11,92,173,0.10) !important; }
+.bg-\[\#e87a24\]\/15:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(11,92,173,0.12) !important; }
+.bg-\[\#e87a24\]\/30:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(11,92,173,0.25) !important; }
+.bg-\[\#e87a24\]\/50:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background-color: rgba(11,92,173,0.45) !important; }
+.from-\[\#06080c\]:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-from: #f3f8fd !important; }
+.from-\[\#06080c\]\/70:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-from: rgba(243,248,253,0.7) !important; }
+.from-\[\#06080c\]\/80:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-from: rgba(243,248,253,0.85) !important; }
+.from-\[\#06080c\]\/90:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-from: rgba(243,248,253,0.92) !important; }
+.via-\[\#06080c\]\/55:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-via: rgba(243,248,253,0.55) !important; }
+.to-\[\#06080c\]\/50:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-to: rgba(243,248,253,0.5) !important; }
+.to-\[\#06080c\]\/20:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { --tw-gradient-to: rgba(243,248,253,0.2) !important; }
+.glass-panel:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *) { background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(240,247,253,0.94) 100%) !important; border-color: var(--nl-line) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 24px 60px -28px rgba(11,37,69,0.28) !important; }
+.glass-panel:not(#top):not(#top *):not([data-concierge-trigger]):not([data-concierge-trigger] *):not([data-concierge-dialog]):not([data-concierge-dialog] *):hover { border-color: rgba(11,92,173,0.35) !important; }
+.editorial-grid { background-image: linear-gradient(to right, rgba(11,37,69,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,37,69,0.045) 1px, transparent 1px) !important; }
+@media (hover: hover) and (pointer: fine) {
+  article::before, .glass-panel::before, [data-spotlight]::before { background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(47, 143, 216, 0.14), transparent 68%); }
+}
+/* Buttons that sat dark-on-amber become white-on-blue */
+.bg-\[\#e87a24\].text-\[\#06080c\] { color: #ffffff !important; }
+.bg-white.text-\[\#06080c\] { color: var(--nl-blue) !important; border: 1px solid rgba(11,92,173,0.35); }
+.bg-white.text-\[\#06080c\]:hover { color: #ffffff !important; }
+/* Map hub dots and labels sit on the (now light) relief map: keep them crisp navy-on-white */
+#corridors .bg-\[\#06080c\]\/90 { background-color: rgba(255,255,255,0.94) !important; box-shadow: 0 1px 4px rgba(11,37,69,0.18); }

@@ -24,7 +24,7 @@ export function Navbar() {
 
   return (
     <header
-      style={{ backgroundImage: "linear-gradient(to bottom, rgba(6,8,12,0.94), rgba(6,8,12," + (scrolled ? "0.94" : "0.65") + "))" }}
+      style={{ backgroundImage: "linear-gradient(to bottom, rgba(243,248,253," + (scrolled ? "0.94" : "0.86") + "), rgba(243,248,253," + (scrolled ? "0.94" : "0.62") + "))" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-[#06080c]/85 backdrop-blur-xl border-b border-white/10 py-3"
@@ -35,8 +35,8 @@ export function Navbar() {
         <a href="#top" className="flex items-center gap-3 group" aria-label="Northline Freight Home">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] transition-colors group-hover:border-[#e87a24]/60">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-              <path d="M4 18L10.5 6H14.5L8 18H4Z" fill="#f4f6f8" />
-              <path d="M12.5 18L17 9.5H20L15.5 18H12.5Z" fill="#e87a24" />
+              <path d="M4 18L10.5 6H14.5L8 18H4Z" fill="#0b2545" />
+              <path d="M12.5 18L17 9.5H20L15.5 18H12.5Z" fill="#0b5cad" />
             </svg>
           </span>
           <div className="leading-none">

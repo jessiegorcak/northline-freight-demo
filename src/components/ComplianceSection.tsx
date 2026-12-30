@@ -53,12 +53,25 @@ export function ComplianceSection() {
           <div className="aspect-[16/9] sm:aspect-[21/9] w-full">
             <img
               src="/media/terminal-compliance.webp"
-              alt="Northline Freight cross-border logistics terminal in Metro Vancouver at blue hour dusk"
+              alt="Northline Freight trucks clearing a bright, modern Canada–US commercial border crossing on a clear blue-sky day"
               loading="lazy"
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#06080c] via-[#06080c]/55 to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 22%, rgba(255,255,255,0.35) 42%, rgba(255,255,255,0) 62%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to right, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0) 62%)",
+            }}
+          />
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 lg:p-12">
             <p className="font-mono-tech text-xs tracking-[0.22em] text-[#e87a24] uppercase mb-2">
               04 · Regulatory Authority & Border Security

@@ -6,7 +6,7 @@ import { ArrowRight, Radio, ShieldCheck, ChevronDown, Sunrise, Sun, Sunset, Moon
 type TimeOfDay = "morning" | "midday" | "dusk" | "night";
 
 const TOD_ORDER: TimeOfDay[] = ["dusk", "morning", "midday", "night"];
-const STORAGE_KEY = "northline-freight:time-of-day:v2";
+const STORAGE_KEY = "northline-freight:time-of-day:v3";
 const DESKTOP_FRAMES = 60;
 const MOBILE_FRAMES = 48;
 
@@ -62,9 +62,11 @@ const TOD_ICONS = {
   night: Moon,
 };
 
-function frameSrc(tier: "desktop" | "mobile", index: number) {
+function frameSrc(tier: "desktop" | "mobile", index: number, daylight = false) {
   const num = String(index).padStart(3, "0");
-  return `/sequences/hero/${tier}/frame_${num}.webp`;
+  // Bright midday-relit sequence for the Morning and Midday lighting modes;
+  // the original dusk-to-night sequence stays for Dusk and Night.
+  return `/sequences/${daylight ? "hero-day" : "hero"}/${tier}/frame_${num}.webp`;
 }
 
 export function HeroScrollSequence() {
@@ -82,7 +84,7 @@ export function HeroScrollSequence() {
     night: null,
   });
 
-  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("dusk");
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("midday");
   const [progress, setProgress] = useState(0);
   const [canvasReady, setCanvasReady] = useState(false);
 
@@ -125,6 +127,10 @@ export function HeroScrollSequence() {
     const isMobile = window.innerWidth < 768;
     const tier = isMobile ? "mobile" : "desktop";
     const total = isMobile ? MOBILE_FRAMES : DESKTOP_FRAMES;
+    const daylight = timeOfDay === "morning" || timeOfDay === "midday";
+    imagesRef.current = new Array(total).fill(null);
+    loadedFramesRef.current = 0;
+    lastActualFrameRef.current = -1;
     if (imagesRef.current.length !== total) {
       imagesRef.current = new Array(total).fill(null);
     }
@@ -226,7 +232,7 @@ export function HeroScrollSequence() {
       img.onerror = () => {
         if (!cancelled) loadNext();
       };
-      img.src = frameSrc(tier, idx + 1);
+      img.src = frameSrc(tier, idx + 1, daylight);
       imagesRef.current[idx] = img;
     };
 
@@ -266,7 +272,7 @@ export function HeroScrollSequence() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [timeOfDay === "morning" || timeOfDay === "midday"]);
 
   const handleSelect = (next: TimeOfDay) => {
     setTimeOfDay(next);
@@ -339,9 +345,9 @@ export function HeroScrollSequence() {
                 : Math.min(1, Math.max(0, (progress - 0.005) / 0.045)),
             filter:
               timeOfDay === "morning"
-                ? "brightness(1.16) saturate(0.92) contrast(1.04)"
+                ? "brightness(1.02) saturate(1.02) contrast(1.02)"
                 : timeOfDay === "midday"
-                  ? "brightness(1.22) saturate(0.96) contrast(1.06)"
+                  ? "none"
                   : timeOfDay === "night"
                     ? "brightness(0.62) contrast(1.18) saturate(0.9)"
                     : "none",
@@ -376,7 +382,7 @@ export function HeroScrollSequence() {
                   : "border-white/15 bg-[#06080c]/65 text-[#e2e8f0]"
               }`}
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-[#e87a24]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#7cc4f5]" />
               <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase">
                 C-TPAT Tier 3 · USDOT #3847291 · BC NSC · IFTA
               </span>
@@ -393,7 +399,7 @@ export function HeroScrollSequence() {
               <span>COQUIHALLA / I-5 CORRIDOR</span>
               <span className="opacity-30">|</span>
               <span className={`font-semibold ${isDay ? "text-slate-950" : "text-white"}`}>{displayClock}</span>
-              <span className="text-[#d96a16] font-semibold">
+              <span className="text-[#7cc4f5] font-semibold">
                 {timeOfDay === "dusk" && isNightPhase ? "NIGHT SHIFT" : meta.shift}
               </span>
             </div>
@@ -406,13 +412,13 @@ export function HeroScrollSequence() {
                 isNightPhase ? "opacity-0 -translate-y-4 pointer-events-none absolute" : "opacity-100 translate-y-0"
               }`}
             >
-              <p className="font-mono-tech text-xs tracking-[0.22em] text-[#f59e42] uppercase mb-4 drop-shadow">
+              <p className="font-mono-tech text-xs tracking-[0.22em] text-[#9fd3fb] uppercase mb-4 drop-shadow">
                 Metro Vancouver · Pacific Northwest · Western Corridor
               </p>
               <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
                 CROSS-BORDER FREIGHT.
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f1f5f9] to-[#f59e42]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f1f5f9] to-[#7cc4f5]">
                   ENGINEERED FOR ZERO DELAY.
                 </span>
               </h1>
@@ -423,7 +429,7 @@ export function HeroScrollSequence() {
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#quote"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#e87a24] px-6 py-3.5 text-xs font-bold tracking-[0.12em] text-[#06080c] uppercase transition hover:bg-[#f58d3b] shadow-lg"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0b6fd1] px-6 py-3.5 text-xs font-bold tracking-[0.12em] text-white uppercase transition hover:bg-[#0a5cb0] shadow-lg"
                 >
                   Calculate Instant Rate
                   <ArrowRight className="h-4 w-4" />
@@ -468,7 +474,7 @@ export function HeroScrollSequence() {
                   </div>
                 </div>
                 <div className="glass-panel rounded-xl p-3.5">
-                  <div className="font-display text-xl sm:text-2xl font-bold text-[#e87a24]">14 min</div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-[#7cc4f5]">14 min</div>
                   <div className="font-mono-tech text-[10px] tracking-[0.12em] text-[#98a4b5] uppercase mt-1">
                     Avg FAST Crossing
                   </div>
@@ -505,9 +511,9 @@ export function HeroScrollSequence() {
                     onMouseEnter={() => preloadVariant(id)}
                     onFocus={() => preloadVariant(id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={`inline-flex min-h-[44px] items-center justify-center gap-1 sm:gap-1.5 rounded-xl sm:rounded-full px-1.5 sm:px-3.5 py-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.1em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87a24] ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-1 sm:gap-1.5 rounded-xl sm:rounded-full px-1.5 sm:px-3.5 py-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.1em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7cc4f5] ${
                       active
-                        ? "bg-[#e87a24] text-[#06080c] font-bold shadow-sm"
+                        ? "bg-[#0b6fd1] text-white font-bold shadow-sm"
                         : isDay
                           ? "text-slate-700 hover:text-slate-950 hover:bg-slate-900/5"
                           : "text-[#b4bfce] hover:text-white hover:bg-white/10"
@@ -522,7 +528,7 @@ export function HeroScrollSequence() {
 
             <div className="hidden md:flex items-center gap-5">
               <div className={`flex items-center gap-2 ${isDay ? "text-white drop-shadow" : "text-[#98a4b5]"}`}>
-                <ChevronDown className="h-4 w-4 animate-bounce text-[#e87a24]" />
+                <ChevronDown className="h-4 w-4 animate-bounce text-[#7cc4f5]" />
                 <span className="font-mono-tech text-[10px] tracking-[0.18em] uppercase">
                   {timeOfDay === "dusk" ? "Scroll to scrub dusk → night" : "Scroll to explore corridor"}
                 </span>
@@ -535,7 +541,7 @@ export function HeroScrollSequence() {
                 </div>
                 <div className="h-1 w-full overflow-hidden rounded-full bg-white/25">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#e87a24] to-[#38bdf8] transition-[width] duration-75"
+                    className="h-full rounded-full bg-gradient-to-r from-[#0b6fd1] to-[#7cc4f5] transition-[width] duration-75"
                     style={{ width: `${Math.round(progress * 100)}%` }}
                   />
                 </div>
