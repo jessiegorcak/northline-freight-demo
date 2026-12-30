@@ -1,3 +1,4 @@
+import { CinematicPolishLayer } from "@/components/CinematicPolishLayer";
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -52,6 +53,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="bg-[#06080c] text-[#f4f6f8] antialiased selection:bg-[#e87a24]/30">
+        <CinematicPolishLayer />
         <SmoothScroll />
         {children}
       </body>
