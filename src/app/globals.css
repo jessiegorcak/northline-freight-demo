@@ -84,3 +84,44 @@
 .animate-pulse-ring {
   animation: pulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
+
+/* === Platform-wide Polish Pass: optical typography, specular sheen, glass rim lighting & reduced-motion === */
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-mono-tech, .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px -24px rgba(0, 0, 0, 0.65);
+  transition: border-color 320ms var(--ease-cinematic), box-shadow 360ms var(--ease-cinematic), transform 360ms var(--ease-cinematic);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
